@@ -1,0 +1,6 @@
+streamlit>=1.40
+pandas>=2.0
+openpyxl>=3.1
+pytest>=8.0
+# Optional: only needed for LLM email extraction (set OPENAI_API_KEY)
+openai>=1.40
