@@ -11,6 +11,16 @@ entered, and nobody is sure which departments are finished.
 
 > All data in this repository is made up. Department names, people and amounts are samples.
 
+![Status dashboard](docs/screenshots/01_status_dashboard.png)
+
+## Screenshots
+
+| Excel: department status by formula | Email to draft, with analyst review |
+|---|---|
+| ![Excel department status](docs/screenshots/05_excel_department_status.png) | ![Email to draft](docs/screenshots/02_email_to_draft.png) |
+| **Work the queue: approve, send back, enter, confirm** | **Outbox: receipts, verify requests and reminders** |
+| ![Work the queue](docs/screenshots/03_work_the_queue.png) | ![Outbox](docs/screenshots/04_outbox.png) |
+
 ## What it does
 
 | Need | How the tracker handles it |

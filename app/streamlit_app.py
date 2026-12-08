@@ -82,7 +82,7 @@ if page == "Status dashboard":
         "net_change": "Net change ($)", "oldest_open_days": "Oldest open (days)",
         "department": "Department", "manager": "Manager"})
     st.dataframe(view, hide_index=True, width="stretch",
-                 column_config={"Net change ($)": st.column_config.NumberColumn(format="$%,.0f")})
+                 column_config={"Net change ($)": st.column_config.NumberColumn(format="accounting")})
 
     st.subheader("Requests by stage")
     df = reporting.requests_frame(t)
@@ -188,8 +188,12 @@ elif page == "Work the queue":
     else:
         table = pd.DataFrame([dict(r) for r in rows])[
             ["request_code", "department", "request_type", "account", "amount", "status",
-             "submitted_on", "assigned_analyst", "approved_by"]]
-        st.dataframe(table, hide_index=True, width="stretch")
+             "submitted_on", "assigned_analyst", "approved_by"]].rename(columns={
+                "request_code": "Request ID", "department": "Department", "request_type": "Type",
+                "account": "Account", "amount": "Amount", "status": "Status", "submitted_on": "Submitted",
+                "assigned_analyst": "Analyst", "approved_by": "Approved by"})
+        st.dataframe(table, hide_index=True, width="stretch",
+                     column_config={"Amount": st.column_config.NumberColumn(format="accounting")})
         pick = st.selectbox("Open a request", [r["request_code"] for r in rows])
         row = next(r for r in rows if r["request_code"] == pick)
         st.markdown(f"**{row['request_code']}** - {row['department']} - {row['request_type']} - "
