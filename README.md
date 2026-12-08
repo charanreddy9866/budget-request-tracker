@@ -1,5 +1,7 @@
 # Budget Request Tracker
 
+**Live demo:** https://budget-request-tracker.streamlit.app/ (sample data; the free host sleeps when idle, so the first load can take about 30 seconds)
+
 A prototype for running budget season from one place: every budget change request comes in
 through a single intake point, gets a reference number, moves through sign-off, and goes back to
 the department for confirmation. Finance can see at any moment which departments are done,
